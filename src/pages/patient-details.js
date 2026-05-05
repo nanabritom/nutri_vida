@@ -57,6 +57,14 @@ export const PatientDetails = (user, patient = null) => `
             <span class="patient-status" style="font-size: 0.8rem; font-weight: 500;">Paciente Ativo</span>
           </h1>
         </div>
+        <div style="display: flex; gap: 1rem;">
+          ${patient ? `
+            <a href="#editar-paciente/${patient.id}" class="btn" style="width: auto; padding: 0.8rem 1.5rem; background: var(--white); color: var(--primary-color); border: 2px solid var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-weight: 600;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              Editar Cadastro
+            </a>
+          ` : ''}
+        </div>
       </div>
 
       <div class="tabs-header" style="margin-bottom: 2rem;">
@@ -65,13 +73,68 @@ export const PatientDetails = (user, patient = null) => `
       </div>
 
       <div id="tab-content-dados" class="tab-content-section active">
-        <div class="large-card">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
-            <div class="info-group"><label>E-mail</label><p class="info-value">${patient?.email || 'N/A'}</p></div>
-            <div class="info-group"><label>Telefone</label><p class="info-value">${patient?.telefone || 'N/A'}</p></div>
-            <div class="info-group"><label>Peso</label><p class="info-value">${patient?.peso_inicial || '--'} kg</p></div>
-            <div class="info-group"><label>Altura</label><p class="info-value">${patient?.altura || '--'} cm</p></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+          
+          <!-- Card 1: Composição e Pessoal -->
+          <div class="large-card" style="padding: 1.5rem;">
+            <h3 class="section-title" style="border-bottom: 1px solid #EEE; padding-bottom: 0.8rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              Dados Pessoais e Físicos
+            </h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+              <div class="info-group"><label>Sexo</label><p class="info-value">${patient?.sexo || 'N/A'}</p></div>
+              <div class="info-group"><label>Idade</label><p class="info-value">${patient?.data_nascimento ? Math.floor((new Date() - new Date(patient.data_nascimento)) / 31557600000) + ' anos' : 'N/A'}</p></div>
+              <div class="info-group"><label>Peso</label><p class="info-value">${patient?.peso_inicial || '--'} kg</p></div>
+              <div class="info-group"><label>Altura</label><p class="info-value">${patient?.altura || '--'} cm</p></div>
+              <div class="info-group" style="grid-column: span 2;">
+                <label>Objetivos</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem;">
+                  ${patient?.objetivos?.map(o => `<span style="background: var(--secondary-color); color: var(--primary-color); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500;">${o}</span>`).join('') || '<span style="color: #999;">Nenhum definido</span>'}
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- Card 2: Hábitos e Estilo de Vida -->
+          <div class="large-card" style="padding: 1.5rem;">
+            <h3 class="section-title" style="border-bottom: 1px solid #EEE; padding-bottom: 0.8rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Hábitos e Estilo de Vida
+            </h3>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1rem;">
+              <div class="info-group">
+                <label>Frequência de Exercícios</label>
+                <p class="info-value" style="font-size: 1rem;">${patient?.frequencia_exercicio || 'Não informado'}</p>
+              </div>
+              <div class="info-group">
+                <label>Consumo de Água</label>
+                <p class="info-value" style="font-size: 1rem;">${patient?.consumo_agua || 'Não informado'}</p>
+              </div>
+              <div class="info-group">
+                <label>Qualidade do Sono</label>
+                <p class="info-value" style="font-size: 1rem;">${patient?.qualidade_sono || 'Não informado'}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Clínico e Contato -->
+          <div class="large-card" style="padding: 1.5rem;">
+            <h3 class="section-title" style="border-bottom: 1px solid #EEE; padding-bottom: 0.8rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              Saúde e Contato
+            </h3>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1rem;">
+              <div class="info-group"><label>E-mail</label><p class="info-value" style="font-size: 0.95rem;">${patient?.email || 'N/A'}</p></div>
+              <div class="info-group"><label>Telefone</label><p class="info-value" style="font-size: 0.95rem;">${patient?.telefone || 'N/A'}</p></div>
+              <div class="info-group">
+                <label>Alergias / Restrições</label>
+                <p class="info-value" style="font-size: 0.9rem; color: #D32F2F;">
+                  ${[...(patient?.alergias || []), ...(patient?.restricoes_alimentares || [])].join(' • ') || 'Nenhuma'}
+                </p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -339,7 +402,7 @@ function openPlanModal(plan) {
           ${Object.entries(day.refeicoes).map(([key, opts]) => `
             <div>
               <h4 style="color: #666; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.5rem;">${meals[key] || key}</h4>
-              <ul style="margin: 0; padding: 0;">${opts.map(o => `<li style="font-size: 0.9rem; margin-bottom: 0.2rem;">${o}</li>`).join('')}</ul>
+              <ul style="margin: 0; padding: 0;">${opts && Array.isArray(opts) ? opts.map(o => `<li style="font-size: 0.9rem; margin-bottom: 0.2rem;">${o}</li>`).join('') : ''}</ul>
             </div>
           `).join('')}
         </div>

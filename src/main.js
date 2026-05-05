@@ -77,7 +77,26 @@ const render = async (path) => {
     setupNewPatientListeners(currentSession.user.id, (newPatient) => {
       navigate('pacientes') 
     })
-    setupMobileMenu() // Ativar menu mobile
+    setupMobileMenu()
+  } else if (page === 'editar-paciente') {
+    if (!currentSession) {
+      navigate('login')
+      return
+    }
+    if (id) {
+      try {
+        const patient = await getPatientById(id)
+        app.innerHTML = NewPatient(currentSession.user, patient)
+        setupNewPatientListeners(currentSession.user.id, () => {
+          navigate(`pacientes/${id}`)
+        }, id)
+        setupMobileMenu()
+      } catch (error) {
+        navigate('pacientes')
+      }
+    } else {
+      navigate('pacientes')
+    }
   }
 }
 

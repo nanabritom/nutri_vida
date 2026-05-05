@@ -186,6 +186,26 @@ export const NewPatient = (user, patient = null) => {
                   `).join('')}
                 </div>
               </div>
+              <div class="form-group">
+                <label>Restrições Alimentares</label>
+                <div class="selection-grid" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+                  ${['Lactose', 'Glúten', 'Açúcar', 'Carne vermelha', 'Frutos do mar', 'Nenhum'].map(opt => `
+                    <label class="check-item">
+                      <input type="checkbox" name="restricoes_alimentares" value="${opt}" ${patient?.restricoes_alimentares?.includes(opt) ? 'checked' : ''}> ${opt}
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Alergias Alimentares</label>
+                <div class="selection-grid" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+                  ${['Amendoim', 'Leite', 'Ovo', 'Soja', 'Trigo', 'Frutos do mar', 'Nenhum'].map(opt => `
+                    <label class="check-item">
+                      <input type="checkbox" name="alergias" value="${opt}" ${patient?.alergias?.includes(opt) ? 'checked' : ''}> ${opt}
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
               <div class="form-grid">
                 <div class="form-group">
                   <label>Medicamentos Contínuos</label>
@@ -425,6 +445,8 @@ export function setupNewPatientListeners(nutriId, onSave, patientId = null) {
     // Processar campos complexos (arrays de checkboxes)
     const objetivos = Array.from(formData.getAll('objetivos'))
     const patologias = Array.from(formData.getAll('patologias'))
+    const restricoes_alimentares = Array.from(formData.getAll('restricoes_alimentares'))
+    const alergias = Array.from(formData.getAll('alergias'))
     
     // Formatar horários (ex: 630 -> "06:30")
     const formatTime = (val) => {
@@ -446,6 +468,8 @@ export function setupNewPatientListeners(nutriId, onSave, patientId = null) {
       objetivo_texto: formData.get('objetivo_texto'),
       nivel_atividade: formData.get('nivel_atividade'),
       patologias,
+      restricoes_alimentares,
+      alergias,
       medicamentos: formData.get('medicamentos'),
       suplementos: formData.get('suplementos'),
       refeicoes_por_dia: parseInt(formData.get('refeicoes_por_dia')) || null,
